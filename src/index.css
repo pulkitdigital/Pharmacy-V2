@@ -1,0 +1,49 @@
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/500.css';
+@import '@fontsource/mukta/700.css';
+@import '@fontsource/anek-latin/600.css';
+@import '@fontsource/anek-latin/700.css';
+@import 'tailwindcss';
+
+/* Brand colours and fonts: change them here for each pharmacy. */
+@theme {
+  --font-sans: Mukta, 'Noto Sans', system-ui, sans-serif;
+  --font-display: 'Anek Latin', Mukta, sans-serif;
+  --color-brand: #087f52;
+  --color-brand-dark: #05633f;
+  --color-mint: #eaf7f1;
+  --color-line: #d8e8e1;
+  --color-ink: #12312a;
+  --color-soft: #4d6860;
+  --color-rx: #c9253a;
+  --color-low: #a85a00;
+}
+
+@layer base {
+  html {
+    color-scheme: only light;
+    scrollbar-color: #9dbdb0 #f3faf7;
+  }
+  body {
+    @apply overflow-x-clip bg-white font-sans text-[17px] leading-normal text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-tight font-bold text-balance;
+  }
+  button,
+  summary {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-amber-500;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}
